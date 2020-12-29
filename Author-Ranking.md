@@ -1,4 +1,4 @@
-バージョン: 1.1.0異常
+Requires: Version 1.1.0 and over
 
 ## データの登録
 
