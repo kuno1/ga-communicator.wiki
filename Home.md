@@ -1,4 +1,4 @@
 ## Customization
 
-- [Author Archives](#)
-- [Category Ranking](#)
+- [Author Ranking](./Author-Ranking)
+- [Category Ranking](./Category-Ranking)
