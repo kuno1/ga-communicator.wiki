@@ -44,6 +44,8 @@ https://developers.google.com/analytics/devguides/reporting/core/v4/rest/v4/repo
 
 こちらではより正確なデータが取得できます。
 
+ページビューではなく、セッション数や直帰率などを使うこともできます。
+
 ## Customization
 
 - [Author Ranking](./Author-Ranking)
