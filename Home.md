@@ -36,6 +36,14 @@ $now        = new DateTime( 'now', new DateTimeZone( wp_timezone_string() ) );
 $start_date = $now->sub( new DateInterval( 'P1D' ) )->format( 'Y-m-d' );
 // リクエストを実行
 $result = ga_communicator_get_report_ga4( [
+	'dimensions' => [
+		[
+			'name' => 'pagePath',
+		],
+		[
+			'name' => 'customEvent:author', // カスタムディメンションで登録したプロパティ。
+		],
+	],
 	'dateRanges'      => [
 		[
 			'startDate' => $start_date,　// デフォルトは30日前
