@@ -25,9 +25,44 @@ $response = Kunoichi\GaCommunicator::get_instance()->get_ga4_report( [
 
 ```
 
+## 関数リファレンス
+
+`ga_communicator_get_report_ga4()` はrunReportをラップしたものです。リクエストに含められるプロパティは[ドキュメント](https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/properties/runReport?hl=ja#request-body)で確認できます。代表的なプロパティをいかに例示します。
+
+```php
+// 今日の日付を取得
+$now        = new DateTime( 'now', new DateTimeZone( wp_timezone_string() ) );
+// 1日前の日付を取得
+$start_date = $now->sub( new DateInterval( 'P1D' ) )->format( 'Y-m-d' );
+// リクエストを実行
+$result = ga_communicator_get_report_ga4( [
+	'dateRanges'      => [
+		[
+			'startDate' => $start_date,　// デフォルトは30日前
+			'endDate'   => $now->format( 'Y-m-d' ), // デフォルトは今日の日付
+		],
+	],
+	'dimensionFilter' => [ // デフォルトは指定なし
+		'filter' => [
+			'fieldName'    => 'pagePath',
+			'stringFilter' => [
+				'matchType' => 'PARTIAL_REGEXP',
+				'value'     => '^/news/article/',
+			],
+		],
+	],
+	'limit' => 20, // デフォルトは10
+] );
+```
+
+- デフォルト値は[Ga4Connector](https://github.com/kuno1/ga-communicator/blob/master/src/Kunoichi/GaCommunicator/Services/Ga4Connector.php)で確認できます。
+    - ディメンジョンは　`pagePath`　と `pagePath`
+    - メトリックスは `screenPageViews`
+    - 表示順は `screenPageViews` の降順
+- ディメンジョンフィルターは複数条件を指定できますが、指定方法が変わるので、ドキュメント[FilterExpression](https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/FilterExpression?hl=ja)を参照してください。
+- [ディメンジョンおよびマトリックス](https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema?hl=ja#dimensions)を参照し、利用できるものを選んでください。
+
 ## はじめに
-
-
 
 その上で、ディメンション（分析軸）とメトリックス（指標）という概念をよく理解してください。
 
@@ -53,7 +88,7 @@ $response = Kunoichi\GaCommunicator::get_instance()->get_ga4_report( [
 
 ページビューではなく、セッション数や直帰率などを使うこともできます。
 
-## Customization
+## カスタマイズ
 
 - [Author Ranking](./Author-Ranking)
 - [Category Ranking](./Category-Ranking)
