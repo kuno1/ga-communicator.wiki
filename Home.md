@@ -64,11 +64,11 @@ $result = ga_communicator_get_report_ga4( [
 ```
 
 - デフォルト値は[Ga4Connector](https://github.com/kuno1/ga-communicator/blob/master/src/Kunoichi/GaCommunicator/Services/Ga4Connector.php)で確認できます。
-    - ディメンジョンは　`pagePath`　と `pagePath`
+    - ディメンジョンは　`pagePath`　と `pageTitle`
     - メトリックスは `screenPageViews`
     - 表示順は `screenPageViews` の降順
-- ディメンジョンフィルターは複数条件を指定できますが、指定方法が変わるので、ドキュメント[FilterExpression](https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/FilterExpression?hl=ja)を参照してください。
-- [ディメンジョンおよびマトリックス](https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema?hl=ja#dimensions)を参照し、利用できるものを選んでください。
+- ディメンジョンフィルターは複数条件を指定できますが、単数か複数かで指定方法が変わるので、ドキュメント[FilterExpression](https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/FilterExpression?hl=ja)を参照してください。
+- [ディメンジョンおよびマトリックス](https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema?hl=ja#dimensions)を参照し、利用できるものを選んでください。カスタムディメンションはプロパティとして定義したものを利用します。以前のように `ga:dimension1` などの指定では取れません。
 
 ## はじめに
 
