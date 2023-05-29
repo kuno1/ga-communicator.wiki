@@ -121,15 +121,17 @@ define( 'GA_COMMUNICATOR_NO_RENDERER', true );
 - GA4のプロパティID
 
 ```php
+// GA4のAPIに必要なサービスアカウントを返す
+add_filter( 'ga_communicator_predefined_key', function() {
+	return get_option( 'my_service_key', true );
+} );
+
 // GA4のAPI利用に必要なデータをフィルターで設定する
 add_filter( '', function( $value, $key ) {
     switch ( $key ) {
         // プロパティID。
         case 'ga4-property':
             return '11110000'; // 決めうちの場合
-        // サービスアカウントの鍵
-        case 'service-key':
-            return get_option( 'my-plugin-service-key' ); // 他のオプションから値を取る
         default:
             return $value;
     }
