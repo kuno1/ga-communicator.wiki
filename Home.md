@@ -110,9 +110,9 @@ $result = ga_communicator_get_report_ga4( [
 ```
 // plugin_loadedフックより前、
 // もしくはComposerで初期化するより前に定義する
-define( 'GA_COMMUNICATOR_NO_UI' );
+define( 'GA_COMMUNICATOR_NO_UI', true );
 // スクリプトのレンダリングも停止したかったら以下の定数も定義
-define( 'GA_COMMUNICATOR_NO_RENDERER' );
+define( 'GA_COMMUNICATOR_NO_RENDERER', true );
 ```
 
 ただし、これだとプロパティの設定やサービスキーの設定ができませんので、GA4で利用する場合は最低限以下の項目を `ga_communicator_predefined_key` フィルターで設定してください。
