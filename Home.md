@@ -12,7 +12,7 @@ https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/
 
 カスタムの要件に対しては、以下の関数によって様々なデータを取得することが主な目的です。composerとしてインストールした場合はクラスメソッドでしか利用できませんが、プラグインとしてインストールした場合は関数が利用できます。
 
-```
+```php
 // 関数
 $response = ga_communicator_get_report_ga4( [
 	'limit' => 20,
@@ -107,7 +107,7 @@ $result = ga_communicator_get_report_ga4( [
 他のプログラムでサービスアカウントを利用しており、管理画面の設定画面が必要ないという場合もあるかもしれません。また、Composerで利用しているプロジェクトでも同様の需要があるはずです。
 その場合はNO UI Modeを試してください。
 
-```
+```php
 // plugin_loadedフックより前、
 // もしくはComposerで初期化するより前に定義する
 define( 'GA_COMMUNICATOR_NO_UI', true );
@@ -120,7 +120,7 @@ define( 'GA_COMMUNICATOR_NO_RENDERER', true );
 - サービスアカウントの鍵（JSON形式）
 - GA4のプロパティID
 
-```
+```php
 // GA4のAPI利用に必要なデータをフィルターで設定する
 add_filter( '', function( $value, $key ) {
     switch ( $key ) {
