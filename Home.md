@@ -70,9 +70,9 @@ $result = ga_communicator_get_report_ga4( [
 - ディメンジョンフィルターは複数条件を指定できますが、単数か複数かで指定方法が変わるので、ドキュメント[FilterExpression](https://developers.google.com/analytics/devguides/reporting/data/v1/rest/v1beta/FilterExpression?hl=ja)を参照してください。
 - [ディメンジョンおよびマトリックス](https://developers.google.com/analytics/devguides/reporting/data/v1/api-schema?hl=ja#dimensions)を参照し、利用できるものを選んでください。カスタムディメンションはプロパティとして定義したものを利用します。以前のように `ga:dimension1` などの指定では取れません。
 
-## はじめに
+## APIとデータ構造を理解する
 
-その上で、ディメンション（分析軸）とメトリックス（指標）という概念をよく理解してください。
+その上で、ディメンション（分析軸）とメトリックス（指標）という概念をよく理解してください。このライブラリはAPIとの通信を主眼にしており、「APIを使ってできること」はカバーしていません。
 
 たとえば、「人気のあるページをPV順にほしい」という場合、必要なディメンションとメトリックスは以下になります。
 
@@ -82,7 +82,7 @@ $result = ga_communicator_get_report_ga4( [
 
 これで上記の関数を実行すると、ページビューのリストが届きます。あとはWordPress側でそのページパスから投稿IDを突き止める必要があります。
 
-また、注意点として、「ページパス＝特定のページ」とならないケースが多くあることに注意しましょう。AMPのURLや、複数ページに渡る投稿など、例外はいくらでも存在します。
+また、注意点として、「ページパス＝特定のページ」とならないケースが多くあることに注意しましょう。AMPのURL `/article/123/amp` や、複数ページに渡る投稿 `/article/123/page/2` など、例外はいくらでも存在します。添付ファイルページを利用しているサイトでは「添付ファイルは個別のページと考える」「添付ファイルのPVを親投稿に合算する」など、考えうる方法はいくつかあります。
 
 - 
 
@@ -100,3 +100,38 @@ $result = ga_communicator_get_report_ga4( [
 
 - [Author Ranking](./Author-Ranking)
 - [Category Ranking](./Category-Ranking)
+- [Realtime API](./Realtime-API)
+
+## No UI Mode
+
+他のプログラムでサービスアカウントを利用しており、管理画面の設定画面が必要ないという場合もあるかもしれません。また、Composerで利用しているプロジェクトでも同様の需要があるはずです。
+その場合はNO UI Modeを試してください。
+
+```
+// plugin_loadedフックより前、
+// もしくはComposerで初期化するより前に定義する
+define( 'GA_COMMUNICATOR_NO_UI' );
+// スクリプトのレンダリングも停止したかったら以下の定数も定義
+define( 'GA_COMMUNICATOR_NO_RENDERER' );
+```
+
+ただし、これだとプロパティの設定やサービスキーの設定ができませんので、GA4で利用する場合は最低限以下の項目を `ga_communicator_predefined_key` フィルターで設定してください。
+
+- サービスアカウントの鍵（JSON形式）
+- GA4のプロパティID
+
+```
+// GA4のAPI利用に必要なデータをフィルターで設定する
+add_filter( '', function( $value, $key ) {
+    switch ( $key ) {
+        // プロパティID。
+        case 'ga4-property':
+            return '11110000'; // 決めうちの場合
+        // サービスアカウントの鍵
+        case 'service-key':
+            return get_option( 'my-plugin-service-key' ); // 他のオプションから値を取る
+        default:
+            return $value;
+    }
+}, 10, 2 );
+```
