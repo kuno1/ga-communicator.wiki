@@ -1,3 +1,5 @@
+NOTICE: このページの内容は新しいGA4に対応していません。
+
 Requires: Version 1.1.0 and over
 
 ## データの登録
