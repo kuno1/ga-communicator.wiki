@@ -58,4 +58,8 @@ add_action( 'widgets_init', function() {
 
 ### 3. i18n
 
-The gettext call is skipped. The po file is under `languages` directory.
+The gettext call is skipped. The po file is under `languages` directory and load them via `locale` method. Only `ja` and `en_US` is supported.
+
+```
+\Kunoichi\GaCommunicator::get_instance()->locale();
+```
