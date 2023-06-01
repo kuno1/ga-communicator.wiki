@@ -127,7 +127,7 @@ add_filter( 'ga_communicator_predefined_key', function() {
 } );
 
 // GA4のAPI利用に必要なデータをフィルターで設定する
-add_filter( '', function( $value, $key ) {
+add_filter( 'ga_communicator_predefined_option', function( $value, $key ) {
     switch ( $key ) {
         // プロパティID。
         case 'ga4-property':
