@@ -13,9 +13,9 @@ post_id, post_type, blog_id, post_terms
 <meta name="gacommunicator:blog_id" value="1" />
 ```
 
-上記の値をGTMなどから登録するために利用できます。
+上記の値をGTMなどから登録するために利用できます。利用できる値はカスタムディメンションに定義されているものと同様です。
 
-また、フィルターフックを利用することで、PHPから制御することも可能です。
+また、フィルターフックを利用することで、PHPから制御することも可能です。条件付き（アーカイブページや特定の固定ページ）でmetaタグを出力することができます。
 
 ```php
 add_filter( 'ga_communicator_meta_tags', function( $meta ) {
@@ -29,7 +29,3 @@ add_filter( 'ga_communicator_meta_tags', function( $meta ) {
     return $meta;
 }, 10 );
 ```
-
-## 注意点
-
-- post_terms（カテゴリーなど）が
